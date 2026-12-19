@@ -1,0 +1,11 @@
+default:
+    @just --choose
+
+compile:
+    qmk compile -kb zsa/ergodox_ez -km foolmap
+
+flash:
+    qmk flash -kb zsa/ergodox_ez -km foolmap
+
+update:
+    uno qmk layout ergodox-ez
