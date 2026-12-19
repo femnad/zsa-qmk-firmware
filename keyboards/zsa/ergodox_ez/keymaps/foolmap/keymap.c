@@ -17,16 +17,6 @@
 #define INDX_I LT(INDX, KC_I)
 #define INDX_D LT(INDX, KC_D)
 #define SPAC_I LT(INDX, KC_SPACE)
-#define LEFT_SHIFT_INDEX 31
-#define RIGHT_SHIFT_INDEX 67
-#define INDX_OSL_LEFT_INDEX 24
-#define INDX_OSL_RIGHT_INDEX 60
-#define SYMB_OSL_LEFT_INDEX 33
-#define SYMB_OSL_RIGHT_INDEX 69
-#define MOVE_OSL_LEFT_INDEX 34
-#define MOVE_OSL_RIGHT_INDEX 70
-#define CAPS_WORD_LEFT_INDEX 32
-#define CAPS_WORD_RIGHT_INDEX 68
 
 enum custom_keycodes {
   CLEAR = SAFE_RANGE,
@@ -102,7 +92,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
  * |         |  RBRC   |  LBRC   |  UNDS   |  MINS   |  SLSH   |                   |   EQL   |  RPRN   |  LPRN   |  RCBR   |  LCBR   |         |
  * +---------+---------+---------+---------+---------+---------+                   +---------+---------+---------+---------+---------+---------+
- * |         |         |         |  TILD   |  PIPE   |   GRV   |         |         |  BSLS   |  PLUS   |   DEL   |   INS   |  BSLS   |         |
+ * |         |         |         |  TILD   |  PIPE   |   GRV   |         |         |  BSLS   |  PLUS   |  QUES   |   DEL   |   INS   |         |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
  * |         |         |         |         |         |                                       |         |         |         |         |         |
  * +---------+---------+---------+---------+---------+                                       +---------+---------+---------+---------+---------+
@@ -110,18 +100,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                                                   +---------+---------+---------+---------+
  *                                                             |         |         |
  *                                                             +---------+---------+
- *                                         |         |         |         |         |         |         |
+ *                                         | CW_TOGG |         |         |         |         | CW_TOGG |
  *                                         +---------+---------+---------+---------+---------+---------+
 */
 [SYMB] = LAYOUT_ergodox_pretty(
         _______, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, _______, _______, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, _______,
         _______, KC_EXLM, KC_AT, KC_HASH, KC_DLR, KC_PERC, _______, _______, KC_CIRC, KC_AMPR, KC_ASTR, KC_F11, KC_F12, _______,
         _______, KC_LCBR, KC_RCBR, KC_LPRN, KC_RPRN, KC_EQL, KC_SLSH, KC_MINS, KC_UNDS, KC_LBRC, KC_RBRC, _______,
-        _______, _______, _______, KC_TILD, KC_PIPE, KC_GRV, _______, _______, KC_BSLS, KC_PLUS, KC_DEL, KC_INS, KC_BSLS, _______,
+        _______, _______, _______, KC_TILD, KC_PIPE, KC_GRV, _______, _______, KC_BSLS, KC_PLUS, KC_QUES, KC_DEL, KC_INS, _______,
         _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
         _______, _______, _______, _______,
         _______, _______,
-        _______, _______, _______, _______, _______, _______
+        CW_TOGG, _______, _______, _______, _______, CW_TOGG
 ),
 
 /* Layer: MOVE
@@ -187,22 +177,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 #endif
 
-void maybe_reset_rgb_matrix(uint8_t mods) {
-  if (mods == 0) {
-    rgb_matrix_set_color_all(0, 0, 0);
-  }
-}
-
-void oneshot_mods_changed_user(uint8_t mods) {
-  maybe_reset_rgb_matrix(mods);
-}
-
-void oneshot_locked_mods_changed_user(uint8_t mods) {
-  maybe_reset_rgb_matrix(mods);
-}
-
-void reset_color(int index) {
-  rgb_matrix_set_color(index, 0, 0, 0);
+void keyboard_post_init_user(void) {
+  rgb_matrix_enable_noeeprom();
+  rgb_matrix_set_flags_noeeprom(LED_FLAG_NONE);
 }
 
 void clear(void) {
@@ -213,7 +190,6 @@ void clear(void) {
   reset_oneshot_layer();
   layer_clear();
   layer_on(BASE);
-  rgb_matrix_set_color_all(0, 0, 0);
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -227,74 +203,35 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   return true;
 }
 
+static void set_indicator(uint8_t r, uint8_t g, uint8_t b, bool locked) {
+  if (!locked) {
+    r /= 2;
+    g /= 2;
+    b /= 2;
+  }
+  rgb_matrix_set_color_all(r, g, b);
+}
+
 bool rgb_matrix_indicators_user(void) {
-  uint8_t mods = get_oneshot_mods();
-  uint8_t locked_mods = get_oneshot_locked_mods();
-
-#if defined(LEFT_SHIFT_INDEX) && defined(RIGHT_SHIFT_INDEX)
-  if (mods & MOD_MASK_SHIFT) {
-    rgb_matrix_set_color(LEFT_SHIFT_INDEX, 128, 0, 128);
-    rgb_matrix_set_color(RIGHT_SHIFT_INDEX, 128, 0, 128);
-  } else if (locked_mods & MOD_MASK_SHIFT) {
-    rgb_matrix_set_color(LEFT_SHIFT_INDEX, 255, 0, 255);
-    rgb_matrix_set_color(RIGHT_SHIFT_INDEX, 255, 0, 255);
-  } else {
-    reset_color(LEFT_SHIFT_INDEX);
-    reset_color(RIGHT_SHIFT_INDEX);
-  }
-#endif
-
-#if defined(INDX_OSL_LEFT_INDEX) && defined(INDX_OSL_RIGHT_INDEX)
-#if defined(SYMB_OSL_LEFT_INDEX) && defined(SYMB_OSL_RIGHT_INDEX)
-#if defined(MOVE_OSL_LEFT_INDEX) && defined(MOVE_OSL_RIGHT_INDEX)
   uint8_t osl_state = get_oneshot_layer_state();
-  uint8_t osl_left_index = 0, osl_right_index = 0;
-  uint8_t osl_r = 0, osl_g = 0, osl_b = 0;
-  switch (get_oneshot_layer()) {
-    case INDX:
-      osl_left_index = INDX_OSL_LEFT_INDEX;
-      osl_right_index = INDX_OSL_RIGHT_INDEX;
-      osl_r = 255;
-      break;
-    case SYMB:
-      osl_left_index = SYMB_OSL_LEFT_INDEX;
-      osl_right_index = SYMB_OSL_RIGHT_INDEX;
-      osl_b = 255;
-      break;
-    case MOVE:
-      osl_left_index = MOVE_OSL_LEFT_INDEX;
-      osl_right_index = MOVE_OSL_RIGHT_INDEX;
-      osl_g = 255;
-      break;
-  }
+  uint8_t osl_layer = osl_state ? get_oneshot_layer() : BASE;
+  bool osl_locked = osl_state & ONESHOT_TOGGLED;
+  bool shift_locked = get_oneshot_locked_mods() & MOD_MASK_SHIFT;
 
-  if (osl_state & ONESHOT_TOGGLED) {
-    rgb_matrix_set_color(osl_left_index, osl_r, osl_g, osl_b);
-    rgb_matrix_set_color(osl_right_index, osl_r, osl_g, osl_b);
-  } else if (osl_state) {
-    rgb_matrix_set_color(osl_left_index, osl_r / 2, osl_g / 2, osl_b / 2);
-    rgb_matrix_set_color(osl_right_index, osl_r / 2, osl_g / 2, osl_b / 2);
-  } else {
-    reset_color(INDX_OSL_LEFT_INDEX);
-    reset_color(INDX_OSL_RIGHT_INDEX);
-    reset_color(SYMB_OSL_LEFT_INDEX);
-    reset_color(SYMB_OSL_RIGHT_INDEX);
-    reset_color(MOVE_OSL_LEFT_INDEX);
-    reset_color(MOVE_OSL_RIGHT_INDEX);
+  if (layer_state_is(INDX)) {
+    // Only reached by holding a layer-tap key, so never locked.
+    set_indicator(255, 0, 0, false);
+  } else if (osl_layer == SYMB) {
+    set_indicator(0, 0, 255, osl_locked);
+  } else if (osl_layer == MOVE) {
+    set_indicator(0, 255, 0, osl_locked);
+  } else if (is_caps_word_on()) {
+    set_indicator(255, 255, 0, true);
+  } else if (shift_locked || (get_oneshot_mods() & MOD_MASK_SHIFT)) {
+    set_indicator(255, 0, 255, shift_locked);
+  } else if (rgb_matrix_get_flags() == LED_FLAG_NONE) {
+    rgb_matrix_set_color_all(0, 0, 0);
   }
-#endif
-#endif
-#endif
-
-#if defined(CAPS_WORD_LEFT_INDEX) && defined(CAPS_WORD_RIGHT_INDEX)
-  if (is_caps_word_on()) {
-    rgb_matrix_set_color(CAPS_WORD_LEFT_INDEX, 255, 255, 0);
-    rgb_matrix_set_color(CAPS_WORD_RIGHT_INDEX, 255, 255, 0);
-  } else {
-    reset_color(CAPS_WORD_LEFT_INDEX);
-    reset_color(CAPS_WORD_RIGHT_INDEX);
-  }
-#endif
 
   return true;
 }
