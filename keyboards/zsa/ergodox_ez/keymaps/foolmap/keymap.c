@@ -14,8 +14,6 @@
 #define HOME_O MT(MOD_LGUI, KC_O)
 #define HOME_T MT(MOD_RALT, KC_T)
 #define HOME_U MT(MOD_LCTL, KC_U)
-#define INDX_I LT(INDX, KC_I)
-#define INDX_D LT(INDX, KC_D)
 #define SPAC_I LT(INDX, KC_SPACE)
 
 enum custom_keycodes {
@@ -30,7 +28,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
  * |  MPLY   |  QUOT   |  COMM   |   DOT   |    P    |    Y    |   TAB   |   ENT   |    F    |    G    |    C    |    R    |    L    |  VOLD   |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
- * |  CLEAR  |    S    | HOME_N  | HOME_T  | HOME_H  | INDX_D  |                   | INDX_I  | HOME_U  | HOME_E  | HOME_O  |    A    |  CLEAR  |
+ * |  CLEAR  |    S    | HOME_N  | HOME_T  | HOME_H  |    D    |                   |    I    | HOME_U  | HOME_E  | HOME_O  |    A    |  CLEAR  |
  * +---------+---------+---------+---------+---------+---------+                   +---------+---------+---------+---------+---------+---------+
  * |  MPRV   |  SCLN   |    Q    |    J    |    K    | DIAG_X  |OSM(LSFT)|OSM(RSFT)| DIAG_B  |    M    |    W    |    V    |    Z    |  MNXT   |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
@@ -46,7 +44,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [BASE] = LAYOUT_ergodox_pretty(
         KC_MUTE, KC_1, KC_2, KC_3, KC_4, KC_5, KC_ESC, KC_BSPC, KC_6, KC_7, KC_8, KC_9, KC_0, KC_VOLU,
         KC_MPLY, KC_QUOT, KC_COMM, KC_DOT, KC_P, KC_Y, KC_TAB, KC_ENT, KC_F, KC_G, KC_C, KC_R, KC_L, KC_VOLD,
-        CLEAR, KC_A, HOME_O, HOME_E, HOME_U, INDX_I, INDX_D, HOME_H, HOME_T, HOME_N, KC_S, CLEAR,
+        CLEAR, KC_A, HOME_O, HOME_E, HOME_U, KC_I, KC_D, HOME_H, HOME_T, HOME_N, KC_S, CLEAR,
         KC_MPRV, KC_SCLN, KC_Q, KC_J, KC_K, DIAG_X, OSM(MOD_LSFT), OSM(MOD_RSFT), DIAG_B, KC_M, KC_W, KC_V, KC_Z, KC_MNXT,
         OSM(MOD_LGUI), KC_HOME, KC_PGUP, KC_PGDN, KC_END, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, OSM(MOD_RGUI),
         OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_RALT), OSM(MOD_RCTL),
@@ -167,8 +165,6 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     case HOME_O:
     case HOME_T:
     case HOME_U:
-    case INDX_I:
-    case INDX_D:
     case SPAC_I:
       return 350;
     default:
