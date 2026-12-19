@@ -52,7 +52,7 @@ layouts:
     - _          _          _          _          _          _          _          _          _          _          _          _          _          _
     - _          _          lctl(home) pgup       lctl(end)  esc        _          _          bspc       lcbr       up         rcbr       _          _
     - _          _          home       pgdn       end        tab                              ent        left       down       right      _          _
-    - _          _          _          _          _          _          _          _          _          _          _          _          _          _
+    - _          _          rsft(tab)       rctl(rsft(pgup))  rctl(rsft(pgdn)) _   _          _          _ rctl(rsft(tab)) rctl(tab) _    _          _
     - _          _          _          _          _          _                                                      _          _          _          _
     -                                                        _          _          _          _
     -                                                                   _          _
