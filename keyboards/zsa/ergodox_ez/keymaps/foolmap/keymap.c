@@ -50,7 +50,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                                                   +---------+---------+---------+---------+
  *                                                             |OSM(RGUI)|OSM(LGUI)|
  *                                                             +---------+---------+
- *                                         |   SPC   |OSL(SYMB)|OSL(MOVE)|OSL(MOVE)|OSL(SYMB)|   SPC   |
+ *                                         | SPAC_I  |OSL(SYMB)|OSL(MOVE)|OSL(MOVE)|OSL(SYMB)| SPAC_I  |
  *                                         +---------+---------+---------+---------+---------+---------+
 */
 [BASE] = LAYOUT_ergodox_pretty(
@@ -61,7 +61,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         OSM(MOD_LGUI), KC_HOME, KC_PGUP, KC_PGDN, KC_END, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, OSM(MOD_RGUI),
         OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_RALT), OSM(MOD_RCTL),
         OSM(MOD_LGUI), OSM(MOD_RGUI),
-        KC_SPC, OSL(SYMB), OSL(MOVE), OSL(MOVE), OSL(SYMB), KC_SPC
+        SPAC_I, OSL(SYMB), OSL(MOVE), OSL(MOVE), OSL(SYMB), SPAC_I
 ),
 
 /* Layer: INDX
