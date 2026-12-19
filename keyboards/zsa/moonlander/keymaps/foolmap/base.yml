@@ -42,7 +42,6 @@ custom_definitions:
   caps_word_left_index: 32
   caps_word_right_index: 68
 
-
 rules:
   caps_word_enable: yes
   command_enable: no
