@@ -222,8 +222,7 @@ bool rgb_matrix_indicators_user(void) {
   bool shift_locked = get_oneshot_locked_mods() & MOD_MASK_SHIFT;
 
   if (layer_state_is(INDX)) {
-    // Only reached by holding a layer-tap key, so never locked.
-    set_indicator(255, 0, 0, false);
+    set_indicator(255, 0, 0, osl_layer == INDX && osl_locked);
   } else if (osl_layer == SYMB) {
     set_indicator(0, 0, 255, osl_locked);
   } else if (osl_layer == MOVE) {
