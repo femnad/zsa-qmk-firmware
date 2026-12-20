@@ -178,6 +178,13 @@ void keyboard_post_init_user(void) {
   rgb_matrix_set_flags_noeeprom(LED_FLAG_NONE);
 }
 
+layer_state_t layer_state_set_user(layer_state_t state) {
+  STATUS_LED_1(layer_state_cmp(state, INDX)); // red
+  STATUS_LED_2(layer_state_cmp(state, MOVE)); // green
+  STATUS_LED_3(layer_state_cmp(state, SYMB)); // blue
+  return state;
+}
+
 void clear(void) {
   caps_word_off();
   clear_oneshot_mods();
