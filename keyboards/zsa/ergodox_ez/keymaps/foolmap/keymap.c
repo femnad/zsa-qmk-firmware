@@ -32,7 +32,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * +---------+---------+---------+---------+---------+---------+                   +---------+---------+---------+---------+---------+---------+
  * |  MPRV   |  SCLN   |    Q    |    J    |    K    | DIAG_X  |OSM(LSFT)|OSM(RSFT)| DIAG_B  |    M    |    W    |    V    |    Z    |  MNXT   |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
- * |OSM(RGUI)|  RIGHT  |   UP    |  DOWN   |  LEFT   |                                       |   END   |  PGDN   |  PGUP   |  HOME   |OSM(LGUI)|
+ * |  RIGHT  |   UP    |  DOWN   |  LEFT   |OSL(INDX)|                                       |OSL(INDX)|   END   |  PGDN   |  PGUP   |  HOME   |
  * +---------+---------+---------+---------+---------+                                       +---------+---------+---------+---------+---------+
  *                                                   |OSM(RCTL)|OSM(RALT)|OSM(LALT)|OSM(LCTL)|
  *                                                   +---------+---------+---------+---------+
@@ -46,7 +46,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_MPLY, KC_QUOT, KC_COMM, KC_DOT, KC_P, KC_Y, KC_TAB, KC_ENT, KC_F, KC_G, KC_C, KC_R, KC_L, KC_VOLD,
         CLEAR, KC_A, HOME_O, HOME_E, HOME_U, KC_I, KC_D, HOME_H, HOME_T, HOME_N, KC_S, CLEAR,
         KC_MPRV, KC_SCLN, KC_Q, KC_J, KC_K, DIAG_X, OSM(MOD_LSFT), OSM(MOD_RSFT), DIAG_B, KC_M, KC_W, KC_V, KC_Z, KC_MNXT,
-        OSM(MOD_LGUI), KC_HOME, KC_PGUP, KC_PGDN, KC_END, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, OSM(MOD_RGUI),
+        KC_HOME, KC_PGUP, KC_PGDN, KC_END, OSL(INDX), OSL(INDX), KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT,
         OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_RALT), OSM(MOD_RCTL),
         OSM(MOD_LGUI), OSM(MOD_RGUI),
         SPAC_I, OSL(SYMB), OSL(MOVE), OSL(MOVE), OSL(SYMB), SPAC_I

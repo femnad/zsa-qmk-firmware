@@ -44,7 +44,7 @@ layouts:
     - mply       quot       comm       dot        p          y          tab        ent        f          g          c          r          l          vold
     - clear      a          home_o     home_e     home_u     i                                d          home_h     home_t     home_n     s          clear
     - mprv       scln       q          j          k          diag_x     osm(lsft)  osm(rsft)  diag_b     m          w          v          z          mnxt
-    - osm(lgui)  home       pgup       pgdn       end        left                                                   down       up         right      osm(rgui)
+    - home       pgup       pgdn       end        osl(indx)                                              osl(indx)  left       down       up         right
     -                                                        osm(lctl)  osm(lalt)  osm(ralt)  osm(rctl)
     -                                                                   osm(lgui)  osm(rgui)
     -                                             spac_i     osl(symb)  osl(move)  osl(move)  osl(symb)  spac_i
