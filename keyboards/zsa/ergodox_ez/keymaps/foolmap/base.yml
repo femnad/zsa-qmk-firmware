@@ -22,6 +22,8 @@ mode_tap_term: 350
 custom_definitions:
   diag_b: mt(mod_rsft, kc_b)
   diag_x: mt(mod_lsft, kc_x)
+  hypr_f: mt(mod_hypr, kc_f)
+  hypr_y: mt(mod_hypr, kc_y)
   home_e: mt(mod_lalt, kc_e)
   home_h: mt(mod_rctl, kc_h)
   home_n: mt(mod_rgui, kc_n)
@@ -41,7 +43,7 @@ rules:
 layouts:
   base:
     - mute       1          2          3          4          5          esc        bspc       6          7          8          9          0          volu
-    - mply       quot       comm       dot        p          y          tab        ent        f          g          c          r          l          vold
+    - mply       quot       comm       dot        p          hypr_y     tab        ent        hypr_f     g          c          r          l          vold
     - clear      a          home_o     home_e     home_u     i                                d          home_h     home_t     home_n     s          clear
     - mprv       scln       q          j          k          diag_x     osm(lsft)  osm(rsft)  diag_b     m          w          v          z          mnxt
     - home       pgup       pgdn       end        osl(indx)                                              osl(indx)  left       down       up         right

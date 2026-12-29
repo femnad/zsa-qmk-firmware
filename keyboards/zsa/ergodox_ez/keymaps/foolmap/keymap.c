@@ -8,6 +8,8 @@
 
 #define DIAG_B MT(MOD_RSFT, KC_B)
 #define DIAG_X MT(MOD_LSFT, KC_X)
+#define HYPR_F MT(MOD_HYPR, KC_F)
+#define HYPR_Y MT(MOD_HYPR, KC_Y)
 #define HOME_E MT(MOD_LALT, KC_E)
 #define HOME_H MT(MOD_RCTL, KC_H)
 #define HOME_N MT(MOD_RGUI, KC_N)
@@ -26,7 +28,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
  * |  MUTE   |    1    |    2    |    3    |    4    |    5    |   ESC   |  BSPC   |    6    |    7    |    8    |    9    |    0    |  VOLU   |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
- * |  MPLY   |  QUOT   |  COMM   |   DOT   |    P    |    Y    |   TAB   |   ENT   |    F    |    G    |    C    |    R    |    L    |  VOLD   |
+ * |  MPLY   |  QUOT   |  COMM   |   DOT   |    P    | HYPR_Y  |   TAB   |   ENT   | HYPR_F  |    G    |    C    |    R    |    L    |  VOLD   |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
  * |  CLEAR  |    A    | HOME_O  | HOME_E  | HOME_U  |    I    |                   |    D    | HOME_H  | HOME_T  | HOME_N  |    S    |  CLEAR  |
  * +---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+
@@ -43,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 */
 [BASE] = LAYOUT_ergodox_pretty(
         KC_MUTE, KC_1, KC_2, KC_3, KC_4, KC_5, KC_ESC, KC_BSPC, KC_6, KC_7, KC_8, KC_9, KC_0, KC_VOLU,
-        KC_MPLY, KC_QUOT, KC_COMM, KC_DOT, KC_P, KC_Y, KC_TAB, KC_ENT, KC_F, KC_G, KC_C, KC_R, KC_L, KC_VOLD,
+        KC_MPLY, KC_QUOT, KC_COMM, KC_DOT, KC_P, HYPR_Y, KC_TAB, KC_ENT, HYPR_F, KC_G, KC_C, KC_R, KC_L, KC_VOLD,
         CLEAR, KC_A, HOME_O, HOME_E, HOME_U, KC_I, KC_D, HOME_H, HOME_T, HOME_N, KC_S, CLEAR,
         KC_MPRV, KC_SCLN, KC_Q, KC_J, KC_K, DIAG_X, OSM(MOD_LSFT), OSM(MOD_RSFT), DIAG_B, KC_M, KC_W, KC_V, KC_Z, KC_MNXT,
         KC_HOME, KC_PGUP, KC_PGDN, KC_END, OSL(INDX), OSL(INDX), KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT,
@@ -159,6 +161,8 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   switch (keycode) {
     case DIAG_B:
     case DIAG_X:
+    case HYPR_F:
+    case HYPR_Y:
     case HOME_E:
     case HOME_H:
     case HOME_N:
